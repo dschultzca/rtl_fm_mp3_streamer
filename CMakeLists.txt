@@ -1,6 +1,6 @@
 # Copyright 2012 OSMOCOM Project
 #
-# This file is part of rtl-sdr
+# This file is part of rtl_fm_mp3_streamer
 #
 # GNU Radio is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -64,12 +64,16 @@ find_package(PkgConfig)
 find_package(LibUSB)
 set(THREADS_USE_PTHREADS_WIN32 true)
 find_package(Threads)
+find_package(LAME)
 
 if(NOT LIBUSB_FOUND)
-    message(FATAL_ERROR "LibUSB 1.0 required to compile rtl-sdr")
+    message(FATAL_ERROR "LibUSB 1.0 required to compile rtl_fm_mp3_streamer")
+endif()
+if(NOT LAME_FOUND)
+    message(FATAL_ERROR "LAME is required to compile rtl_fm_mp3_streamer")
 endif()
 if(NOT THREADS_FOUND)
-    message(FATAL_ERROR "pthreads(-win32) required to compile rtl-sdr")
+    message(FATAL_ERROR "pthreads(-win32) required to compile rtl_fm_mp3_streamer")
 endif()
 ########################################################################
 # Setup the include and linker paths
@@ -78,6 +82,7 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/include
     ${LIBUSB_INCLUDE_DIR}
     ${THREADS_PTHREADS_INCLUDE_DIR}
+	${LAME_INCLUDE_DIRS}
 )
 
 #link_directories(

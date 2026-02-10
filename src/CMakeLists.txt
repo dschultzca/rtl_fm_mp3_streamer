@@ -1,6 +1,6 @@
 # Copyright 2012 OSMOCOM Project
 #
-# This file is part of rtl-sdr
+# This file is part of rtl_fm_mp3_streamer
 #
 # GNU Radio is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -49,6 +49,7 @@ ENDIF(MSVC)
 ########################################################################
 add_library(rtlsdr_shared SHARED ${rtlsdr_srcs})
 target_link_libraries(rtlsdr_shared ${LIBUSB_LIBRARIES})
+target_link_libraries(rtlsdr_shared ${LAME_LIBRARIES})
 set_target_properties(rtlsdr_shared PROPERTIES DEFINE_SYMBOL "rtlsdr_EXPORTS")
 set_target_properties(rtlsdr_shared PROPERTIES OUTPUT_NAME rtlsdr)
 set_target_properties(rtlsdr_shared PROPERTIES SOVERSION ${MAJOR_VERSION})
@@ -90,22 +91,22 @@ endif()
 ########################################################################
 # Build utility
 ########################################################################
-add_executable(rtl_fm_streamer rtl_fm_streamer.c)
+add_executable(rtl_fm_mp3_streamer rtl_fm_mp3_streamer.c)
 
-set(INSTALL_TARGETS rtlsdr_shared rtlsdr_static rtl_fm_streamer)
+set(INSTALL_TARGETS rtlsdr_shared rtlsdr_static rtl_fm_mp3_streamer)
 
-target_link_libraries(rtl_fm_streamer rtlsdr_shared convenience_static
+target_link_libraries(rtl_fm_mp3_streamer rtlsdr_shared convenience_static
     ${LIBUSB_LIBRARIES}
     ${CMAKE_THREAD_LIBS_INIT}
 )
 
 if(UNIX)
-target_link_libraries(rtl_fm_streamer m jsonrpc-c)
+target_link_libraries(rtl_fm_mp3_streamer m jsonrpc-c)
 endif()
 
 if(WIN32)
-target_link_libraries(rtl_fm_streamer libgetopt_static jsonrpc-c)
-set_property(TARGET rtl_fm_streamer APPEND PROPERTY COMPILE_DEFINITIONS "rtlsdr_STATIC" )
+target_link_libraries(rtl_fm_mp3_streamer libgetopt_static jsonrpc-c)
+set_property(TARGET rtl_fm_mp3_streamer APPEND PROPERTY COMPILE_DEFINITIONS "rtlsdr_STATIC" )
 endif()
 ########################################################################
 # Install built library files & utilities
